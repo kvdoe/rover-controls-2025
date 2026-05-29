@@ -1,0 +1,22 @@
+Notes written by Lam
+
+IMU data is updated by rclpy.spin_once(<object:Node>) which runs callback to update self.imuYaw.
+
+I'm not sure if running the file directly as: python3 auto move func.py also updates the IMU file in sensor_stream.
+
+To know for sure, we will need to run both the IMU file directly and the auto move directly just to print out the imu readings to compare direction of the imu.
+
+IMU itself has been tested on all axis to rotate following right hand rule, however, the imu call from inside the auto move file may not be using the updated IMU file.
+
+Planned Features:
+[ ] accel to report displacement and update position
+[ ] move with coordinates, requires position tracking, uses PIDs to control approach
+[ ] OPTIONAL: some kind of bias/nudge/offset control input to nudge robot around obstacles on the move with data from LIDAR, camera, etc.
+[ ] OPTIONAL: move with velocity control as m/s, requires change in position over time data
+[ ] OPTIONAL: move with distance as meters (likely), requires velocity and time data
+[ ] OPTIONAL: rotate degrees with velocity control as deg/s, to overcome high friction terrain (causes higher sliding friction especially on tracks)
+
+Completed Features:
+[X] drive with power while maintaining heading
+[X] turn to and turn by with power and degrees
+[X] drive for <secs>

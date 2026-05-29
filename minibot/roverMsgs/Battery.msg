@@ -1,0 +1,2 @@
+float Voltage
+float Percentage
